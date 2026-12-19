@@ -28,7 +28,7 @@ requirements:
     - numpy
     - cython
   run:
-    - python >=3.13
+    - python
     - jsondiffr
     - ipywidgets
     - ipympl
