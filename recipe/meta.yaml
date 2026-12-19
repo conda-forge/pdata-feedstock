@@ -1,5 +1,5 @@
 {% set name = "pdata" %}
-{% set version = "3.0.2" %}
+{% set version = "4.0.0" %}
 
 package:
   name: {{ name|lower }}
@@ -7,12 +7,12 @@ package:
 
 source:
   url: https://github.com/govenius/pdata/archive/refs/tags/v{{ version }}.tar.gz
-  sha256: f1d3504a4ccc9de8712257353865db36570469f93a3c63c74afb5d6e1599acf5
+  sha256: c0667c6dd8460fba9a0dde9affef1bdb48e1de20ef2c8b3d9e1a768a023b9768
 
 build:
   script: {{ PYTHON }} -m pip install . -vv
-  number: 2
-  skip: true  # [py<39 or (unix and (not py>39)) or python_impl == 'pypy']
+  number: 0
+  skip: true  # [py<313 or python_impl == 'pypy']
 
 requirements:
   build:
@@ -29,7 +29,7 @@ requirements:
     - cython
   run:
     - python
-    - jsondiff <2.2.0
+    - jsondiffr
     - ipywidgets
     - ipympl
     - ipylab
@@ -56,12 +56,12 @@ test:
     - pdata.analysis.fast_parser.tabular_data_parser
     - pdata.analysis.heatmap
   source_files:
-    - test/run_test.py
-  requires:
-    - pip
+    - test/test_utils.py
+    - test/test_procedural_data.py
+    - test/test_fast_parser.py
+    - test/test_dataview.py
   commands:
-    - pip check
-    - python -X utf8 test/run_test.py
+    - cd test && python -X utf8 -m unittest discover -s . -p "test_*.py"
 
 about:
   home: https://pdata.readthedocs.io/
