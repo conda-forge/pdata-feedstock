@@ -12,7 +12,7 @@ source:
 build:
   script: {{ PYTHON }} -m pip install . -vv
   number: 0
-  skip: true  # [py<39 or (unix and (not py>39)) or python_impl == 'pypy']
+  skip: true  # [py<313 or python_impl == 'pypy']
 
 requirements:
   build:
@@ -28,8 +28,8 @@ requirements:
     - numpy
     - cython
   run:
-    - python
-    - jsondiff <2.2.0
+    - python >=3.13
+    - jsondiffr
     - ipywidgets
     - ipympl
     - ipylab
@@ -56,12 +56,12 @@ test:
     - pdata.analysis.fast_parser.tabular_data_parser
     - pdata.analysis.heatmap
   source_files:
-    - test/run_test.py
-  requires:
-    - pip
+    - test/test_utils.py
+    - test/test_procedural_data.py
+    - test/test_fast_parser.py
+    - test/test_dataview.py
   commands:
-    - pip check
-    - python -X utf8 test/run_test.py
+    - cd test && python -X utf8 -m unittest discover -s . -p "test_*.py"
 
 about:
   home: https://pdata.readthedocs.io/
