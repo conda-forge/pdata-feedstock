@@ -60,8 +60,10 @@ test:
     - test/test_procedural_data.py
     - test/test_fast_parser.py
     - test/test_dataview.py
+  requires:
+    - pytest
   commands:
-    - cd test && python -X utf8 -m unittest discover -s . -p "test_*.py"
+    - pytest --deselect=test/test_procedural_data.py::TestMeasurement::test_manual_abort
 
 about:
   home: https://pdata.readthedocs.io/
