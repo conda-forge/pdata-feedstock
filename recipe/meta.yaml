@@ -1,5 +1,5 @@
 {% set name = "pdata" %}
-{% set version = "4.0.0" %}
+{% set version = "4.0.1" %}
 
 package:
   name: {{ name|lower }}
@@ -7,7 +7,7 @@ package:
 
 source:
   url: https://github.com/govenius/pdata/archive/refs/tags/v{{ version }}.tar.gz
-  sha256: c0667c6dd8460fba9a0dde9affef1bdb48e1de20ef2c8b3d9e1a768a023b9768
+  sha256: fa7615793876539612b4cd75e9eb45044f465b8650c5978920e382dde071f24f
 
 build:
   script: {{ PYTHON }} -m pip install . -vv
